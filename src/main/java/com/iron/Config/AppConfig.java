@@ -2,32 +2,36 @@ package com.iron.Config;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Path;
 import java.util.Properties;
 
-public final class AppConfig {
+public class AppConfig {
 
-  private static final String RESOURCE_PATH = "/application.properties";
-  private static final String TOKEN_KEY = "github.token";
+  private static final Properties props = new Properties();
 
-  private AppConfig() {
+  static {
+    try (InputStream in = AppConfig.class.getResourceAsStream("/application.properties")) {
+      if (in != null) {
+        props.load(in);
+      }
+    } catch (IOException e) {
+      throw new RuntimeException("Error cargando application.properties", e);
+    }
   }
 
-  public static String getGithubToken() throws IllegalStateException {
-    InputStream in = AppConfig.class.getResourceAsStream(RESOURCE_PATH);
-    if (in == null)
-      throw new IllegalStateException("No se puede iniciar sin el application.properties");
-
-    try (in) {
-      Properties props = new Properties();
-      props.load(in);
-      String token = props.getProperty(TOKEN_KEY);
-
-      if (token == null || token.isBlank())
-        throw new IllegalStateException("No se obtuvo el token de github");
-
-      return token.trim();
-    } catch (IOException e) {
-      throw new IllegalStateException("Error leyendo configuración", e);
+  public static String getGithubToken() {
+    String token = props.getProperty("github.token");
+    if (token == null || token.isBlank()) {
+      throw new IllegalStateException("Falta github.token en application.properties");
     }
+    return token.trim();
+  }
+
+  public static Path getLocalProjectsDir() {
+    String configured = props.getProperty("local.projects.dir");
+    if (configured != null && !configured.isBlank()) {
+      return Path.of(configured.trim());
+    }
+    return Path.of(System.getProperty("user.home"), "Proyectos");
   }
 }

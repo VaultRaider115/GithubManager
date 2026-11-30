@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            styleClass="screen-scroll" stylesheets="@../css/repositories.css"
+            xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.iron.Controllers.RepoDetailController">
+  <content>
+    <VBox spacing="16.0" styleClass="screen">
+
+      <!-- TOP BAR / BREADCRUMB -->
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="screen-header">
+        <Button text="← Repositories" onAction="#handleBack" mnemonicParsing="false" styleClass="button-secondary"/>
+        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+          <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Label fx:id="repoFullNameLabel" text="owner/repo" styleClass="screen-title"/>
+            <Label fx:id="visibilityBadge" text="Public" styleClass="badge-neutral"/>
+            <Label fx:id="archivedBadge" text="Archived" visible="false" managed="false" styleClass="badge-warning"/>
+            <Label fx:id="forkBadge" text="Fork" visible="false" managed="false" styleClass="badge-neutral"/>
+          </HBox>
+          <Label fx:id="repoDescLabel" text="" styleClass="screen-subtitle"/>
+        </VBox>
+        <Label fx:id="headerStarsLabel" text="★ 0" styleClass="badge-neutral"/>
+        <Label fx:id="headerForksLabel" text="⑂ 0" styleClass="badge-neutral"/>
+        <Button text="Open on GitHub ↗" onAction="#handleOpenBrowser" mnemonicParsing="false" styleClass="button-secondary"/>
+      </HBox>
+
+      <!-- SUB-NAV TABS & CLONE BAR -->
+      <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="filter-panel">
+        <Button fx:id="tabCodeBtn" text="&lt;&gt; Code" onAction="#showCodeTab" mnemonicParsing="false"
+                styleClass="filter-chip, filter-chip-active"/>
+        <Button fx:id="tabCommitsBtn" text="Commits" onAction="#showCommitsTab" mnemonicParsing="false"
+                styleClass="filter-chip"/>
+        <Button fx:id="tabPrBtn" text="Pull Requests" onAction="#showPrTab" mnemonicParsing="false"
+                styleClass="filter-chip"/>
+        <Button fx:id="tabIssuesBtn" text="Issues" onAction="#showIssuesTab" mnemonicParsing="false"
+                styleClass="filter-chip"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Branch:" styleClass="setting-desc"/>
+        <ComboBox fx:id="branchSelector" prefWidth="150.0"/>
+        <Button fx:id="httpsCloneBtn" text="HTTPS" onAction="#selectHttpsClone" mnemonicParsing="false"
+                styleClass="filter-chip, filter-chip-active"/>
+        <Button fx:id="sshCloneBtn" text="SSH" onAction="#selectSshClone" mnemonicParsing="false"
+                styleClass="filter-chip"/>
+        <TextField fx:id="cloneUrlField" editable="false" prefWidth="210.0" styleClass="search-field"/>
+        <Button fx:id="copyCloneBtn" text="Copy" onAction="#handleCopyClone" mnemonicParsing="false" styleClass="button-secondary"/>
+      </HBox>
+
+      <!-- LOCAL WORKSPACE BAR -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="filter-panel">
+        <Label text="LOCAL" styleClass="screen-eyebrow"/>
+        <Label fx:id="localStatusBadge" text="Checking…" styleClass="badge-neutral"/>
+        <Label fx:id="localBranchLabel" text="" styleClass="setting-title"/>
+        <Label fx:id="localPathLabel" text="" styleClass="setting-desc" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button fx:id="localCloneBtn" text="Clone" onAction="#handleLocalClone" mnemonicParsing="false"
+                visible="false" managed="false" styleClass="button-primary"/>
+        <Button fx:id="localOpenFolderBtn" text="Open folder" onAction="#handleOpenLocalFolder" mnemonicParsing="false"
+                visible="false" managed="false" styleClass="button-secondary"/>
+        <Button fx:id="localTerminalBtn" text="Terminal" onAction="#handleOpenLocalTerminal" mnemonicParsing="false"
+                visible="false" managed="false" styleClass="button-secondary"/>
+        <Button fx:id="localPullBtn" text="Git pull" onAction="#handleLocalPull" mnemonicParsing="false"
+                visible="false" managed="false" styleClass="button-secondary"/>
+      </HBox>
+
+      <!-- ==================== TAB 1: CODE & FILE EXPLORER + ABOUT RAIL ==================== -->
+      <HBox fx:id="codeTabPane" alignment="TOP_LEFT" spacing="16.0">
+
+        <!-- LEFT: LATEST COMMIT + FILE TREE & VIEWER -->
+        <VBox spacing="12.0" HBox.hgrow="ALWAYS" minWidth="0.0">
+          <!-- Latest Commit Strip -->
+          <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="filter-panel">
+            <Label fx:id="latestCommitAuthorLabel" text="Latest commit" styleClass="setting-title"/>
+            <Label fx:id="latestCommitMsgLabel" text="Loading…" styleClass="setting-desc" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Label fx:id="latestCommitShaLabel" text="" styleClass="repo-branch"/>
+            <Label fx:id="latestCommitDateLabel" text="" styleClass="setting-desc"/>
+            <Button text="History →" onAction="#showCommitsTab" mnemonicParsing="false" styleClass="link-button"/>
+          </HBox>
+
+          <SplitPane dividerPositions="0.28" prefHeight="540.0" styleClass="card">
+            <!-- Árbol de carpetas y archivos -->
+            <VBox spacing="6.0" styleClass="card-body">
+              <Label text="FILES" styleClass="screen-eyebrow"/>
+              <TextField fx:id="fileFilterField" promptText="Filter files…" styleClass="search-field"/>
+              <TreeView fx:id="fileTreeView" VBox.vgrow="ALWAYS" showRoot="false"/>
+            </VBox>
+
+            <!-- Visor de archivo seleccionado -->
+            <VBox spacing="8.0" styleClass="card-body">
+              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label fx:id="currentFileLabel" text="Select a file to inspect" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="fileStatusLabel" text="" styleClass="setting-desc"/>
+                <Button fx:id="markdownToggleBtn" text="Raw" onAction="#toggleMarkdownMode" mnemonicParsing="false"
+                        visible="false" managed="false" styleClass="filter-chip"/>
+                <Button fx:id="copyFileBtn" text="Copy" onAction="#handleCopyFile" mnemonicParsing="false"
+                        styleClass="button-secondary, button-compact"/>
+              </HBox>
+              <StackPane VBox.vgrow="ALWAYS" minHeight="300.0">
+                <TextArea fx:id="fileContentArea" editable="false" wrapText="false"
+                          maxWidth="Infinity" maxHeight="Infinity"
+                          style="-fx-font-family: 'JetBrains Mono', 'Consolas', monospace; -fx-font-size: 12.5px; -fx-control-inner-background: #0d1117; -fx-text-fill: #e6edf3;"/>
+                <ScrollPane fx:id="markdownScrollPane" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            maxWidth="Infinity" maxHeight="Infinity" prefHeight="460.0"
+                            visible="false" managed="false" styleClass="screen-scroll"
+                            style="-fx-background-color: #0d1117; -fx-border-color: #30363d; -fx-border-radius: 6;"/>
+              </StackPane>
+            </VBox>
+          </SplitPane>
+        </VBox>
+
+        <!-- RIGHT: GITHUB WEB "ABOUT" SIDEBAR -->
+        <VBox prefWidth="280.0" minWidth="260.0" maxWidth="300.0" spacing="16.0">
+          <VBox styleClass="card">
+            <VBox spacing="10.0" styleClass="card-body">
+              <Label text="About" styleClass="card-title"/>
+              <Label fx:id="aboutDescLabel" wrapText="true" text="No description provided." styleClass="repo-desc"/>
+              <Region styleClass="divider"/>
+              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Language:" styleClass="setting-desc"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="aboutLangLabel" text="—" styleClass="setting-title"/>
+              </HBox>
+              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Default branch:" styleClass="setting-desc"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="aboutBranchLabel" text="main" styleClass="repo-branch"/>
+              </HBox>
+              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Stars:" styleClass="setting-desc"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="aboutStarsLabel" text="0" styleClass="setting-title"/>
+              </HBox>
+              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Forks:" styleClass="setting-desc"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="aboutForksLabel" text="0" styleClass="setting-title"/>
+              </HBox>
+              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Last pushed:" styleClass="setting-desc"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="aboutPushedLabel" text="—" styleClass="setting-desc"/>
+              </HBox>
+              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Created:" styleClass="setting-desc"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="aboutCreatedLabel" text="—" styleClass="setting-desc"/>
+              </HBox>
+            </VBox>
+          </VBox>
+
+          <VBox styleClass="card">
+            <VBox spacing="10.0" styleClass="card-body">
+              <Label fx:id="aboutBranchesTitle" text="Branches" styleClass="card-title"/>
+              <FlowPane fx:id="branchesPane" hgap="6.0" vgap="6.0"/>
+            </VBox>
+          </VBox>
+        </VBox>
+
+      </HBox>
+
+      <!-- ==================== TAB 2: COMMITS ==================== -->
+      <VBox fx:id="commitsTabPane" visible="false" managed="false" spacing="12.0">
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+          <Label fx:id="commitsCountLabel" text="Recent Commits" styleClass="card-title"/>
+        </HBox>
+        <VBox fx:id="commitsListBox" spacing="10.0"/>
+      </VBox>
+
+      <!-- ==================== TAB 3: PULL REQUESTS ==================== -->
+      <VBox fx:id="prTabPane" visible="false" managed="false" spacing="14.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+          <Label fx:id="prCountLabel" text="Pull Requests" styleClass="card-title"/>
+          <HBox fx:id="prFilterBox" alignment="CENTER_LEFT" spacing="6.0">
+            <Button text="All" onAction="#handlePrFilter" mnemonicParsing="false" styleClass="filter-chip, filter-chip-active"/>
+            <Button text="Open" onAction="#handlePrFilter" mnemonicParsing="false" styleClass="filter-chip"/>
+            <Button text="Closed" onAction="#handlePrFilter" mnemonicParsing="false" styleClass="filter-chip"/>
+          </HBox>
+          <Region HBox.hgrow="ALWAYS"/>
+          <Button fx:id="toggleNewPrBtn" text="New pull request" onAction="#toggleNewPrForm"
+                  mnemonicParsing="false" styleClass="button-primary"/>
+        </HBox>
+
+        <!-- Formulario desplegable para crear Pull Request -->
+        <VBox fx:id="newPrFormCard" visible="false" managed="false" spacing="12.0" styleClass="card">
+          <VBox spacing="10.0" styleClass="card-body">
+            <Label text="OPEN A PULL REQUEST" styleClass="screen-eyebrow"/>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+              <Label text="base:" styleClass="setting-desc"/>
+              <ComboBox fx:id="prBaseBranch" prefWidth="160.0"/>
+              <Label text="← compare:" styleClass="setting-desc"/>
+              <ComboBox fx:id="prHeadBranch" prefWidth="160.0"/>
+            </HBox>
+            <TextField fx:id="prTitleField" promptText="Pull request title" styleClass="search-field"/>
+            <TextArea fx:id="prBodyArea" promptText="Describe your changes…" prefRowCount="4" wrapText="true"
+                      style="-fx-control-inner-background: #0d1117; -fx-text-fill: #e6edf3;"/>
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+              <Label fx:id="prFeedbackLabel" text="" styleClass="setting-desc"/>
+              <Region HBox.hgrow="ALWAYS"/>
+              <Button text="Cancel" onAction="#toggleNewPrForm" mnemonicParsing="false" styleClass="button-secondary"/>
+              <Button fx:id="submitPrBtn" text="Create pull request" onAction="#handleCreatePr"
+                      mnemonicParsing="false" styleClass="button-primary"/>
+            </HBox>
+          </VBox>
+        </VBox>
+
+        <!-- Lista de PRs -->
+        <VBox fx:id="prListBox" spacing="10.0"/>
+      </VBox>
+
+      <!-- ==================== TAB 4: ISSUES ==================== -->
+      <VBox fx:id="issuesTabPane" visible="false" managed="false" spacing="14.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+          <Label fx:id="issuesCountLabel" text="Issues" styleClass="card-title"/>
+          <HBox fx:id="issueFilterBox" alignment="CENTER_LEFT" spacing="6.0">
+            <Button text="All" onAction="#handleIssueFilter" mnemonicParsing="false" styleClass="filter-chip, filter-chip-active"/>
+            <Button text="Open" onAction="#handleIssueFilter" mnemonicParsing="false" styleClass="filter-chip"/>
+            <Button text="Closed" onAction="#handleIssueFilter" mnemonicParsing="false" styleClass="filter-chip"/>
+          </HBox>
+          <Region HBox.hgrow="ALWAYS"/>
+          <Button text="New issue" onAction="#toggleNewIssueForm" mnemonicParsing="false" styleClass="button-primary"/>
+        </HBox>
+
+        <VBox fx:id="newIssueFormCard" visible="false" managed="false" spacing="12.0" styleClass="card">
+          <VBox spacing="10.0" styleClass="card-body">
+            <Label text="OPEN AN ISSUE" styleClass="screen-eyebrow"/>
+            <TextField fx:id="issueTitleField" promptText="Issue title" styleClass="search-field"/>
+            <TextArea fx:id="issueBodyArea" promptText="Describe the issue…" prefRowCount="4" wrapText="true"
+                      style="-fx-control-inner-background: #0d1117; -fx-text-fill: #e6edf3;"/>
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+              <Label fx:id="issueFeedbackLabel" text="" styleClass="setting-desc"/>
+              <Region HBox.hgrow="ALWAYS"/>
+              <Button text="Cancel" onAction="#toggleNewIssueForm" mnemonicParsing="false" styleClass="button-secondary"/>
+              <Button fx:id="submitIssueBtn" text="Submit new issue" onAction="#handleCreateIssue"
+                      mnemonicParsing="false" styleClass="button-primary"/>
+            </HBox>
+          </VBox>
+        </VBox>
+
+        <VBox fx:id="issuesListBox" spacing="10.0"/>
+      </VBox>
+
+    </VBox>
+  </content>
+</ScrollPane>
