@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
@@ -32,43 +33,45 @@
       <HBox alignment="CENTER_LEFT" spacing="24.0" styleClass="security-hero">
         <StackPane prefWidth="132.0" prefHeight="132.0" minWidth="132.0" maxWidth="132.0"
                    minHeight="132.0" maxHeight="132.0" styleClass="score-ring">
-          <Circle radius="54.0" styleClass="score-track"/>
-          <Arc radiusX="54.0" radiusY="54.0" startAngle="90.0" length="-331.0" type="OPEN"
-               strokeLineCap="ROUND" styleClass="score-arc"/>
+          <Group>
+            <Circle radius="54.0" styleClass="score-track"/>
+            <Arc id="securityScoreArc" radiusX="54.0" radiusY="54.0" startAngle="90.0" length="-331.0" type="OPEN"
+                 strokeLineCap="ROUND" styleClass="score-arc"/>
+          </Group>
           <VBox alignment="CENTER" spacing="0.0">
-            <Label text="92" styleClass="score-number"/>
+            <Label id="securityScoreNumber" text="—" styleClass="score-number"/>
             <Label text="out of 100" styleClass="score-caption"/>
           </VBox>
         </StackPane>
 
         <VBox spacing="6.0" HBox.hgrow="ALWAYS" minWidth="0.0">
           <HBox alignment="CENTER_LEFT" spacing="8.0">
-            <Label text="Strong protection" styleClass="security-hero-title"/>
-            <Label text="92/100" styleClass="badge-success"/>
+            <Label id="securityHeroTitle" text="Checking security…" styleClass="security-hero-title"/>
+            <Label id="securityHeroBadge" text="—/100" styleClass="badge-success"/>
           </HBox>
-          <Label text="Your account is well protected. Two-factor authentication is active and no critical vulnerabilities were found in the last scan."
+          <Label id="securityHeroDesc" text="Inspecting 2FA, SSH keys, GPG keys, token scopes and Dependabot alerts…"
                  wrapText="true" styleClass="security-hero-desc"/>
           <HBox alignment="CENTER_LEFT" spacing="8.0">
-            <Label text="Last checkup: 2 hours ago" styleClass="muted-xs"/>
+            <Label id="securityLastCheckup" text="Last checkup: checking…" styleClass="muted-xs"/>
             <Label text="·" styleClass="meta-dot"/>
-            <Label text="No critical alerts" styleClass="badge-outline"/>
+            <Label id="securityAlertsBadge" text="Checking alerts" styleClass="badge-outline"/>
           </HBox>
         </VBox>
 
         <HBox spacing="0.0" minWidth="216.0" styleClass="score-stats">
           <VBox alignment="CENTER" styleClass="score-stat">
-            <Label text="On" styleClass="score-stat-value, text-green"/>
+            <Label id="secStat2fa" text="—" styleClass="score-stat-value, text-green"/>
             <Label text="2FA" styleClass="score-stat-label"/>
           </VBox>
           <Region styleClass="v-divider"/>
           <VBox alignment="CENTER" styleClass="score-stat">
-            <Label text="12" styleClass="score-stat-value, text-purple"/>
+            <Label id="secStatSsh" text="0" styleClass="score-stat-value, text-purple"/>
             <Label text="SSH keys" styleClass="score-stat-label"/>
           </VBox>
           <Region styleClass="v-divider"/>
           <VBox alignment="CENTER" styleClass="score-stat">
-            <Label text="3" styleClass="score-stat-value, text-blue"/>
-            <Label text="Apps" styleClass="score-stat-label"/>
+            <Label id="secStatAlerts" text="0" styleClass="score-stat-value, text-blue"/>
+            <Label text="Alerts" styleClass="score-stat-label"/>
           </VBox>
         </HBox>
       </HBox>
@@ -86,7 +89,7 @@
                 <Label text="Recommended protections for your account" styleClass="card-subtitle"/>
               </VBox>
               <Region HBox.hgrow="ALWAYS"/>
-              <Label text="6 of 6" styleClass="badge-success"/>
+              <Label id="securityChecklistCount" text="Checking…" styleClass="badge-success"/>
             </HBox>
 
             <VBox spacing="0.0" styleClass="card-body">
@@ -179,64 +182,13 @@
             <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card-header">
               <VBox spacing="2.0">
                 <Label text="Recent security events" styleClass="card-title"/>
-                <Label text="Last 7 days" styleClass="card-subtitle"/>
+                <Label text="Keys, token &amp; repository audit" styleClass="card-subtitle"/>
               </VBox>
               <Region HBox.hgrow="ALWAYS"/>
               <Button text="View log" mnemonicParsing="false" styleClass="link-button"/>
             </HBox>
 
-            <VBox>
-              <HBox alignment="TOP_LEFT" spacing="12.0" styleClass="timeline-item">
-                <StackPane minWidth="30.0" maxWidth="30.0" minHeight="30.0" maxHeight="30.0"
-                           styleClass="timeline-icon, timeline-icon-green">
-                  <Label text="SI" styleClass="timeline-badge"/>
-                </StackPane>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
-                  <Label text="New sign-in from Chrome on macOS" wrapText="true" styleClass="timeline-title"/>
-                  <Label text="Buenos Aires, AR · 2 hours ago" styleClass="timeline-meta"/>
-                </VBox>
-                <Label text="Verified" styleClass="badge-success"/>
-              </HBox>
-
-              <Region styleClass="divider"/>
-
-              <HBox alignment="TOP_LEFT" spacing="12.0" styleClass="timeline-item">
-                <StackPane minWidth="30.0" maxWidth="30.0" minHeight="30.0" maxHeight="30.0"
-                           styleClass="timeline-icon, timeline-icon-purple">
-                  <Label text="KEY" styleClass="timeline-badge"/>
-                </StackPane>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
-                  <Label text="SSH key added to your account" wrapText="true" styleClass="timeline-title"/>
-                  <Label text="ed25519-key · yesterday" styleClass="timeline-meta"/>
-                </VBox>
-              </HBox>
-
-              <Region styleClass="divider"/>
-
-              <HBox alignment="TOP_LEFT" spacing="12.0" styleClass="timeline-item">
-                <StackPane minWidth="30.0" maxWidth="30.0" minHeight="30.0" maxHeight="30.0"
-                           styleClass="timeline-icon, timeline-icon-blue">
-                  <Label text="APP" styleClass="timeline-badge"/>
-                </StackPane>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
-                  <Label text="Application authorized: Vercel" wrapText="true" styleClass="timeline-title"/>
-                  <Label text="Scopes: repo, read:user · 3 days ago" styleClass="timeline-meta"/>
-                </VBox>
-              </HBox>
-
-              <Region styleClass="divider"/>
-
-              <HBox alignment="TOP_LEFT" spacing="12.0" styleClass="timeline-item">
-                <StackPane minWidth="30.0" maxWidth="30.0" minHeight="30.0" maxHeight="30.0"
-                           styleClass="timeline-icon, timeline-icon-orange">
-                  <Label text="PW" styleClass="timeline-badge"/>
-                </StackPane>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
-                  <Label text="Account password changed" wrapText="true" styleClass="timeline-title"/>
-                  <Label text="From this device · 1 week ago" styleClass="timeline-meta"/>
-                </VBox>
-              </HBox>
-            </VBox>
+            <VBox id="securityEventsBox"/>
           </VBox>
 
         </VBox>
@@ -244,106 +196,30 @@
         <!-- ============================== RIGHT RAIL ============================== -->
         <VBox prefWidth="320.0" minWidth="300.0" maxWidth="340.0" spacing="20.0">
 
-          <!-- ACTIVE SESSIONS -->
+          <!-- SSH & GPG KEYS -->
           <VBox styleClass="card">
             <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card-header">
               <VBox spacing="2.0">
-                <Label text="Active sessions" styleClass="card-title"/>
-                <Label text="Devices signed in to your account" styleClass="card-subtitle"/>
+                <Label text="SSH &amp; GPG keys" styleClass="card-title"/>
+                <Label text="Registered authentication keys" styleClass="card-subtitle"/>
               </VBox>
               <Region HBox.hgrow="ALWAYS"/>
-              <Label text="3" styleClass="contribution-count"/>
+              <Label id="sshKeysCount" text="0" styleClass="contribution-count"/>
             </HBox>
-            <VBox spacing="0.0" styleClass="card-body">
-              <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="session-row">
-                <StackPane minWidth="32.0" maxWidth="32.0" minHeight="32.0" maxHeight="32.0"
-                           styleClass="session-icon, session-icon-green">
-                  <Label text="MB" styleClass="session-glyph"/>
-                </StackPane>
-                <VBox spacing="2.0" HBox.hgrow="ALWAYS" minWidth="0.0">
-                  <HBox alignment="CENTER_LEFT" spacing="6.0">
-                    <Label text="MacBook Pro" styleClass="setting-title"/>
-                    <Label text="This device" styleClass="badge-success"/>
-                  </HBox>
-                  <Label text="Buenos Aires, AR · Chrome · Active now" wrapText="true" styleClass="setting-desc"/>
-                </VBox>
-              </HBox>
-
-              <Region styleClass="divider"/>
-
-              <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="session-row">
-                <StackPane minWidth="32.0" maxWidth="32.0" minHeight="32.0" maxHeight="32.0"
-                           styleClass="session-icon, session-icon-blue">
-                  <Label text="IP" styleClass="session-glyph"/>
-                </StackPane>
-                <VBox spacing="2.0" HBox.hgrow="ALWAYS" minWidth="0.0">
-                  <Label text="iPhone 16 Pro" styleClass="setting-title"/>
-                  <Label text="Buenos Aires · Safari · 3h ago" wrapText="true" styleClass="setting-desc"/>
-                </VBox>
-                <Button text="Revoke" mnemonicParsing="false" minWidth="54.0" styleClass="link-button"/>
-              </HBox>
-
-              <Region styleClass="divider"/>
-
-              <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="session-row">
-                <StackPane minWidth="32.0" maxWidth="32.0" minHeight="32.0" maxHeight="32.0"
-                           styleClass="session-icon, session-icon-purple">
-                  <Label text="PC" styleClass="session-glyph"/>
-                </StackPane>
-                <VBox spacing="2.0" HBox.hgrow="ALWAYS" minWidth="0.0">
-                  <Label text="Windows desktop" styleClass="setting-title"/>
-                  <Label text="Remote · Edge · 2 days ago" wrapText="true" styleClass="setting-desc"/>
-                </VBox>
-                <Button text="Revoke" mnemonicParsing="false" minWidth="54.0" styleClass="link-button"/>
-              </HBox>
-            </VBox>
+            <VBox id="sshKeysListBox" spacing="0.0" styleClass="card-body"/>
           </VBox>
 
-          <!-- CONNECTED APPLICATIONS -->
+          <!-- TOKEN & SCOPES -->
           <VBox styleClass="card">
             <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card-header">
               <VBox spacing="2.0">
-                <Label text="Connected applications" styleClass="card-title"/>
-                <Label text="OAuth apps with access" styleClass="card-subtitle"/>
+                <Label text="Token &amp; permissions" styleClass="card-title"/>
+                <Label text="Active GitHub API authorization" styleClass="card-subtitle"/>
               </VBox>
               <Region HBox.hgrow="ALWAYS"/>
-              <Label text="3" styleClass="contribution-count"/>
+              <Label id="tokenTypeBadge" text="PAT" styleClass="badge-success"/>
             </HBox>
-            <VBox spacing="0.0" styleClass="card-body">
-              <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="app-row">
-                <Label text="VS" minWidth="32.0" maxWidth="32.0" minHeight="32.0" maxHeight="32.0"
-                       styleClass="app-mark, app-mark-blue"/>
-                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                  <Label text="Visual Studio Code" styleClass="setting-title"/>
-                  <Label text="repo, read:user" styleClass="setting-desc"/>
-                </VBox>
-                <Button text="Manage" mnemonicParsing="false" styleClass="link-button"/>
-              </HBox>
-
-              <Region styleClass="divider"/>
-
-              <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="app-row">
-                <Label text="FG" minWidth="32.0" maxWidth="32.0" minHeight="32.0" maxHeight="32.0"
-                       styleClass="app-mark, app-mark-purple"/>
-                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                  <Label text="Figma" styleClass="setting-title"/>
-                  <Label text="read:user" styleClass="setting-desc"/>
-                </VBox>
-                <Button text="Manage" mnemonicParsing="false" styleClass="link-button"/>
-              </HBox>
-
-              <Region styleClass="divider"/>
-
-              <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="app-row">
-                <Label text="VC" minWidth="32.0" maxWidth="32.0" minHeight="32.0" maxHeight="32.0"
-                       styleClass="app-mark, app-mark-orange"/>
-                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                  <Label text="Vercel" styleClass="setting-title"/>
-                  <Label text="repo, workflow" styleClass="setting-desc"/>
-                </VBox>
-                <Button text="Manage" mnemonicParsing="false" styleClass="link-button"/>
-              </HBox>
-            </VBox>
+            <VBox id="tokenScopesBox" spacing="8.0" styleClass="card-body"/>
           </VBox>
 
           <!-- DEPENDABOT -->
@@ -351,29 +227,29 @@
             <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card-header">
               <VBox spacing="2.0">
                 <Label text="Dependabot alerts" styleClass="card-title"/>
-                <Label text="Across 18 repositories" styleClass="card-subtitle"/>
+                <Label id="dependabotSubtitle" text="Scanning owned repositories…" styleClass="card-subtitle"/>
               </VBox>
               <Region HBox.hgrow="ALWAYS"/>
-              <Label text="7" styleClass="badge-warning"/>
+              <Label id="dependabotTotalBadge" text="0" styleClass="badge-warning"/>
             </HBox>
             <VBox spacing="12.0" styleClass="card-body">
               <HBox alignment="CENTER_LEFT" spacing="0.0" styleClass="advisory-summary">
                 <VBox alignment="CENTER" HBox.hgrow="ALWAYS" styleClass="advisory-block">
-                  <Label text="0" styleClass="advisory-number, text-green"/>
+                  <Label id="dependabotCritical" text="0" styleClass="advisory-number, text-green"/>
                   <Label text="Critical" styleClass="advisory-label"/>
                 </VBox>
                 <VBox alignment="CENTER" HBox.hgrow="ALWAYS" styleClass="advisory-block">
-                  <Label text="2" styleClass="advisory-number, text-orange"/>
+                  <Label id="dependabotModerate" text="0" styleClass="advisory-number, text-orange"/>
                   <Label text="Moderate" styleClass="advisory-label"/>
                 </VBox>
                 <VBox alignment="CENTER" HBox.hgrow="ALWAYS" styleClass="advisory-block">
-                  <Label text="5" styleClass="advisory-number"/>
+                  <Label id="dependabotLow" text="0" styleClass="advisory-number"/>
                   <Label text="Low" styleClass="advisory-label"/>
                 </VBox>
               </HBox>
               <Region styleClass="divider"/>
               <HBox alignment="CENTER_LEFT" spacing="8.0">
-                <Label text="Dependabot is enabled" styleClass="setting-desc"/>
+                <Label id="dependabotStatusText" text="Live alert scan" styleClass="setting-desc"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button text="View alerts" mnemonicParsing="false" styleClass="link-button"/>
               </HBox>

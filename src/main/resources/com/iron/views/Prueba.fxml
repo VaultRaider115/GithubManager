@@ -9,7 +9,8 @@
 <BorderPane fx:id="root"
             prefWidth="1320.0" prefHeight="860.0" minWidth="1120.0" minHeight="720.0"
             styleClass="app-root" stylesheets="@../css/style.css"
-            xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+            xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.iron.Controllers.MainController">
 
   <!-- ============================== SIDEBAR ============================== -->
   <left>
@@ -41,7 +42,7 @@
                        styleClass="tab-icon"/>
             </graphic>
             <content>
-              <fx:include source="Repositories.fxml"/>
+              <fx:include fx:id="repositories" source="Repositories.fxml"/>
             </content>
           </Tab>
 

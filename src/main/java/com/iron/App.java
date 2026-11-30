@@ -1,8 +1,5 @@
 package com.iron;
 
-import com.iron.Services.GitHubService;
-import com.iron.Records.GitHubResult;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -27,7 +24,6 @@ public class App extends Application {
   }
 
   public static void main(String[] args) {
-    GitHubService service = new GitHubService();
     launch(args);
   }
 }
